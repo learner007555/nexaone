@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="NexaOne Account Dashboard — buy airtime, data, pay bills, fund wallet, manage profile and transactions." />
+  <meta name="theme-color" content="#9E1444" />
+  <title>Account Dashboard — NexaOne</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body class="account-page">
+
+  <!-- ================= FORMAL NAVBAR ================= -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <div class="nav-left-group">
+        <!-- Left sidebar drawer trigger (shown ONLY when logged in) -->
+        <button class="dash-drawer-trigger hidden" id="dashMenuBtn" aria-label="Open dashboard menu" aria-expanded="false">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M3 6h18v2H3V6zm0 5h14v2H3v-2zm0 5h18v2H3v-2z"/></svg>
+        </button>
+
+        <a href="index.html" class="logo" aria-label="NexaOne Home">
+          <span class="logo-mark">
+            <img src="logo.png" alt="NexaOne" onerror="this.onerror=null; this.src=NEXAONE_FALLBACK_LOGO;" />
+          </span>
+          <span class="logo-text">
+            NexaOne
+            <small>Connect • Access • Subscribe</small>
+          </span>
+        </a>
+      </div>
+
+      <!-- Official website nav links: visible only when logged out on account page -->
+      <nav aria-label="Main navigation" id="officialNavWrap">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#services">Services</a></li>
+          <li><a href="index.html#how">How It Works</a></li>
+          <li><a href="index.html#why">Why Us</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- Right side hamburger: only used when logged OUT -->
+      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ================= MOBILE DRAWER (RIGHT SIDE) — ONLY when logged OUT ================= -->
+  <div class="overlay" id="overlay"></div>
+  <aside class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+    <div class="mobile-nav-head">
+      <span class="logo">
+        <span class="logo-mark">
+          <img src="logo.png" alt="NexaOne" onerror="this.onerror=null; this.src=NEXAONE_FALLBACK_LOGO;" />
+        </span>
+        <span class="logo-text">NexaOne</span>
+      </span>
+      <button class="close" id="closeNav" aria-label="Close menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.3 5.71L12 12l6.3 6.29-1.41 1.42L10.59 13.4 4.3 19.71 2.89 18.3 9.18 12 2.89 5.71 4.3 4.3l6.29 6.29 6.3-6.29z"/></svg>
+      </button>
+    </div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#services">Services</a></li>
+      <li><a href="index.html#how">How It Works</a></li>
+      <li><a href="index.html#why">Why Us</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+    <div class="mobile-nav-foot">
+      <p>Need help? Chat with us on WhatsApp</p>
+      <a href="https://wa.me/2349028648148" target="_blank" rel="noopener" class="btn btn-whatsapp btn-block">WhatsApp Support</a>
+    </div>
+  </aside>
+
+  <!-- ================= LEFT DASHBOARD SIDEBAR (when logged in) ================= -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+  <aside class="dash-sidebar" id="dashSidebar" aria-label="Dashboard navigation">
+    <div class="sidebar-head">
+      <div class="logo">
+        <span class="logo-mark">
+          <img src="logo.png" alt="NexaOne" onerror="this.onerror=null; this.src=NEXAONE_FALLBACK_LOGO;" />
+        </span>
+        <span class="logo-text">
+          NexaOne
+          <small>Connect • Access • Subscribe</small>
+        </span>
+      </div>
+      <button class="sidebar-close" id="sidebarCloseBtn" aria-label="Close menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.3 5.71L12 12l6.3 6.29-1.41 1.42L10.59 13.4 4.3 19.71 2.89 18.3 9.18 12 2.89 5.71 4.3 4.3l6.29 6.29 6.3-6.29z"/></svg>
+      </button>
+    </div>
+
+    <div class="sidebar-scroll">
+      <div class="sidebar-group">
+        <div class="sidebar-label">HOME</div>
+        <a href="index.html" class="sidebar-link">
+          <span class="sl-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm6.9 6h-2.95a15.7 15.7 0 00-1.38-3.56A8 8 0 0118.9 8zM12 4c.83 1.2 1.48 2.53 1.91 3.96h-3.82C10.52 6.53 11.17 5.2 12 4zM4.26 14A8 8 0 014 12c0-.69.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2s.06 1.34.14 2H4.26zm.84 2h2.95c.32 1.25.78 2.45 1.38 3.56A8 8 0 015.1 16zm2.95-8H5.1a8 8 0 014.33-3.56A15.7 15.7 0 008.05 8zM12 20c-.83-1.2-1.48-2.53-1.91-3.96h3.82C13.48 17.47 12.83 18.8 12 20zm2.34-6H9.66c-.09-.66-.16-1.32-.16-2s.07-1.35.16-2h4.68c.09.65.16 1.32.16 2s-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8 8 0 01-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2s-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z"/></svg>
+          </span>
+          Official Website
+        </a>
+        <button class="sidebar-link active" data-view="dashboard">
+          <span class="sl-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+          </span>
+          Dashboard
+        </button>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-label">ACCOUNT MANAGEMENT</div>
+        <button class="sidebar-link" data-view="profile">
+          <span class="sl-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a5 5 0 100-10 5 5 0 000 10zm0 2c-4.42 0-8 2.24-8 5v2h16v-2c0-2.76-3.58-5-8-5z"/></svg>
+          </span>
+          Profile
+        </button>
+        <button class="sidebar-link" data-view="fund">
+          <span class="sl-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 7H5a2 2 0 00-2 2v8a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2zm0 8H5v-4h16v4zm-10 3v-2h4v2h-4z"/></svg>
+          </span>
+          Fund Wallet
+        </button>
+        <button class="sidebar-link" data-view="transactions">
+          <span class="sl-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 7h10v2H7V7zm0 4h10v2H7v-2zm0 4h7v2H7v-2zM4 4h16v16H4V4z"/></svg>
+          </span>
+          Transactions
+        </button>
+        <button class="sidebar-link" data-view="referrals">
+          <span class="sl-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 3-1.34 3-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+          </span>
+          Referrals
+        </button>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-label">PAY BILLS</div>
+        <button class="sidebar-link sidebar-pill" data-view="airtime">
+          <span class="sl-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 4a8 8 0 00-8 8h2a6 6 0 016-6V4zm0 4a4 4 0 00-4 4h2a2 2 0 012-2V8zm-1 6h2v6h-2v-6z"/></svg>
+          </span>
+          Buy Airtime
+        </button>
+        <button class="sidebar-link" data-view="data">
+          <span class="sl-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 6h16v2H4V6zm0 5h16v2H4v-2zm0 5h16v2H4v-2z"/></svg>
+          </span>
+          Buy Data
+        </button>
+        <button class="sidebar-link" data-view="electricity">
+          <span class="sl-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+          </span>
+          Electricity Bill
+        </button>
+        <button class="sidebar-link" data-view="cable">
+          <span class="sl-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 6h-7.59l3.3-3.3-1.42-1.4L12 4.58 8.71 1.3 7.29 2.7 10.59 6H3a2 2 0 00-2 2v12a2 2 0 002 2h18a2 2 0 002-2V8a2 2 0 00-2-2zm0 14H3V8h18v12z"/></svg>
+          </span>
+          Cable TV
+        </button>
+        <button class="sidebar-link" data-view="sms">
+          <span class="sl-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4a2 2 0 00-2 2v18l4-4h14a2 2 0 002-2V4a2 2 0 00-2-2z"/></svg>
+          </span>
+          SMS Units
+        </button>
+        <button class="sidebar-link" data-view="result">
+          <span class="sl-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V5a2 2 0 00-2-2zm-7 14l-4-4 1.41-1.41L12 14.17l6.59-6.59L20 9l-8 8z"/></svg>
+          </span>
+          Result Checker
+        </button>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-label">SUPPORT</div>
+        <a href="https://wa.me/2349028648148" target="_blank" rel="noopener" class="sidebar-link">
+          <span class="sl-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4a2 2 0 00-2 2v18l4-4h14a2 2 0 002-2V4a2 2 0 00-2-2z"/></svg>
+          </span>
+          Live Chat
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ================= ACCOUNT PAGE ================= -->
+  <section class="account-page-section">
+    <div class="container">
+
+      <!-- ================= DASHBOARD (shown when logged in) ================= -->
+      <div class="dashboard hidden" id="dashboard">
+
+        <!-- Top Dashboard Bar -->
+        <div class="dash-header">
+          <div class="dash-user">
+            <div class="dash-avatar" id="dashAvatar">N</div>
+            <div>
+              <div class="dash-greeting-row">
+                <h2>Welcome, <span id="dashName">User</span></h2>
+                <span class="verified-badge">Verified</span>
+              </div>
+              <p id="dashEmail">user@example.com</p>
+            </div>
+          </div>
+          <div class="dash-header-actions">
+            <a href="index.html" class="btn btn-outline btn-sm">← Official Website</a>
+            <button class="btn btn-danger-outline btn-sm" id="logoutBtn">Log Out</button>
+          </div>
+        </div>
+
+        <!-- ============ VIEW: MAIN DASHBOARD ============ -->
+        <div class="dash-view active" id="view-dashboard">
+
+          <div class="dash-overview">
+            <div class="wallet-card">
+              <div class="wallet-card-top">
+                <span class="wallet-label">Wallet Balance</span>
+                <div class="wallet-top-right">
+                  <span class="wallet-chip">NGN</span>
+                  <button type="button" class="wallet-eye-btn" id="toggleBalanceBtn" aria-label="Hide or show balance" title="Hide / Show Balance">
+                    <svg id="eyeOpenIcon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17a5 5 0 110-10 5 5 0 010 10zm0-8a3 3 0 100 6 3 3 0 000-6z"/></svg>
+                    <svg id="eyeClosedIcon" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 7c2.76 0 5 2.24 5 5 0 .65-.13 1.26-.36 1.83l2.92 2.92c1.51-1.26 2.7-2.89 3.43-4.75-1.73-4.39-6-7.5-11-7.5-1.4 0-2.74.25-3.98.7l2.16 2.16C10.74 7.13 11.35 7 12 7zM2 4.27l2.28 2.28.46.46A11.8 11.8 0 001 12c1.73 4.39 6 7.5 11 7.5 1.55 0 3.03-.3 4.38-.84l.42.42L19.73 22 21 20.73 3.27 3 2 4.27zM7.53 9.8l1.55 1.55c-.05.21-.08.43-.08.65a3 3 0 003 3c.22 0 .44-.03.65-.08l1.55 1.55c-.67.33-1.41.53-2.2.53a5 5 0 01-5-5c0-.79.2-1.53.53-2.2zm4.31-.78l3.15 3.15.02-.16a3 3 0 00-3-3l-.17.01z"/></svg>
+                  </button>
+                </div>
+              </div>
+              <strong class="wallet-amount" id="statBalance">₦ 0.00</strong>
+              <div class="wallet-card-bottom">
+                <span>Instant top-up &amp; payout</span>
+                <button class="btn-white-sm" data-goto="fund">+ Fund Wallet</button>
+              </div>
+            </div>
+
+            <div class="dash-stats-grid">
+              <div class="stat-card">
+                <span class="stat-label">Total Orders</span>
+                <strong class="stat-value" id="statOrders">0</strong>
+              </div>
+              <div class="stat-card">
+                <span class="stat-label">Total Spent</span>
+                <strong class="stat-value" id="statSpent">₦ 0.00</strong>
+              </div>
+              <div class="stat-card">
+                <span class="stat-label">Data &amp; Airtime</span>
+                <strong class="stat-value stat-sm" id="statTelecom">0 orders</strong>
+              </div>
+              <div class="stat-card">
+                <span class="stat-label">Bills &amp; TV</span>
+                <strong class="stat-value stat-sm" id="statBills">0 orders</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Pay Bills Shortcuts with REAL Nigerian provider logos -->
+          <div class="dash-panel">
+            <div class="dash-panel-head">
+              <div>
+                <h4>Quick Pay Bills</h4>
+                <p>Select a service to purchase directly with your wallet balance.</p>
+              </div>
+            </div>
+            <div class="quick-actions-grid">
+
+              <button class="quick-action-card" data-goto="airtime">
+                <span class="qa-icon qa-net-icon">
+                  <!-- MTN Nigeria real-style logo -->
+                  <svg viewBox="0 0 48 48" aria-hidden="true">
+                    <ellipse cx="24" cy="24" rx="21" ry="15" fill="#FFCB05"/>
+                    <path d="M10 28c4-9 10-12 14-12s9 3 14 12" fill="none" stroke="#111" stroke-width="2.6" stroke-linecap="round"/>
+                    <text x="24" y="29" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="13" fill="#111">MTN</text>
+                  </svg>
+                </span>
+                <span class="qa-title">Buy Airtime</span>
+                <span class="qa-sub">MTN • Airtel • Glo • 9mobile</span>
+              </button>
+
+              <button class="quick-action-card" data-goto="data">
+                <span class="qa-icon qa-net-icon">
+                  <!-- Data / Airtel + signal -->
+                  <svg viewBox="0 0 48 48" aria-hidden="true">
+                    <rect width="48" height="48" rx="12" fill="#9E1444"/>
+                    <path d="M12 29a12 12 0 0124 0" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>
+                    <path d="M17 32a7 7 0 0114 0" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>
+                    <circle cx="24" cy="35" r="2.6" fill="#fff"/>
+                  </svg>
+                </span>
+                <span class="qa-title">Buy Data</span>
+                <span class="qa-sub">MTN • Airtel • Glo • 9mobile</span>
+              </button>
+
+              <button class="quick-action-card" data-goto="electricity">
+                <span class="qa-icon qa-net-icon">
+                  <!-- Electricity / DisCo bolt -->
+                  <svg viewBox="0 0 48 48" aria-hidden="true">
+                    <rect width="48" height="48" rx="12" fill="#F59E0B"/>
+                    <path d="M27 8L13 27h9l-2 13 15-19h-9l1-13z" fill="#fff"/>
+                  </svg>
+                </span>
+                <span class="qa-title">Electricity</span>
+                <span class="qa-sub">IKEDC • EKOEDC • AEDC</span>
+              </button>
+
+              <button class="quick-action-card" data-goto="cable">
+                <span class="qa-icon qa-net-icon">
+                  <!-- DSTV-style Cable TV logo -->
+                  <svg viewBox="0 0 48 48" aria-hidden="true">
+                    <rect width="48" height="48" rx="12" fill="#003B7A"/>
+                    <rect x="10" y="14" width="28" height="18" rx="3" fill="none" stroke="#fff" stroke-width="2.4"/>
+                    <path d="M17 37h14" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+                    <text x="24" y="26" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="7" fill="#fff">DSTV</text>
+                  </svg>
+                </span>
+                <span class="qa-title">Cable TV</span>
+                <span class="qa-sub">DSTV • GOTV • Startimes</span>
+              </button>
+
+              <button class="quick-action-card" data-goto="sms">
+                <span class="qa-icon qa-net-icon">
+                  <!-- SMS Units -->
+                  <svg viewBox="0 0 48 48" aria-hidden="true">
+                    <rect width="48" height="48" rx="12" fill="#0F766E"/>
+                    <path d="M13 15h22a2 2 0 012 2v10a2 2 0 01-2 2H22l-6 5v-5h-3a2 2 0 01-2-2V17a2 2 0 012-2z" fill="#fff"/>
+                    <circle cx="18" cy="22" r="1.6" fill="#0F766E"/>
+                    <circle cx="24" cy="22" r="1.6" fill="#0F766E"/>
+                    <circle cx="30" cy="22" r="1.6" fill="#0F766E"/>
+                  </svg>
+                </span>
+                <span class="qa-title">SMS Units</span>
+                <span class="qa-sub">Bulk SMS Sender ID</span>
+              </button>
+
+              <button class="quick-action-card" data-goto="result">
+                <span class="qa-icon qa-net-icon">
+                  <!-- Result Checker / WAEC NECO JAMB -->
+                  <svg viewBox="0 0 48 48" aria-hidden="true">
+                    <rect width="48" height="48" rx="12" fill="#1D4ED8"/>
+                    <path d="M24 10l11 5v8c0 6-4.6 10.7-11 12-6.4-1.3-11-6-11-12v-8l11-5z" fill="#fff"/>
+                    <path d="M19 24l4 4 7-8" fill="none" stroke="#1D4ED8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <span class="qa-title">Result Checker</span>
+                <span class="qa-sub">WAEC • NECO • JAMB</span>
+              </button>
+
+            </div>
+          </div>
+
+          <!-- Recent Transactions Summary -->
+          <div class="dash-panel">
+            <div class="dash-panel-head">
+              <h4>Recent Transactions</h4>
+              <button class="panel-badge" data-goto="transactions">View all</button>
+            </div>
+            <div id="dashRecentList" class="orders-list">
+              <p class="empty-msg">No transactions yet. Fund your wallet and buy a service to see live records here.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============ VIEW: BUY AIRTIME ============ -->
+        <div class="dash-view" id="view-airtime">
+          <div class="dash-panel service-view-card">
+            <div class="view-head">
+              <div>
+                <h4>Buy Airtime</h4>
+                <p>Instant recharge to any Nigerian mobile network.</p>
+              </div>
+              <button class="btn btn-outline btn-sm" data-goto="dashboard">← Dashboard</button>
+            </div>
+
+            <form class="service-form" id="airtimeForm" novalidate>
+              <div class="form-group">
+                <label>Select Network <span class="req">*</span></label>
+                <div class="network-pills net-pills-logos" id="airtimeNetworks">
+                  <button type="button" class="net-pill active" data-net="MTN">
+                    <span class="net-logo">
+                      <svg viewBox="0 0 48 48" aria-hidden="true">
+                        <ellipse cx="24" cy="24" rx="21" ry="15" fill="#FFCB05"/>
+                        <path d="M10 28c4-9 10-12 14-12s9 3 14 12" fill="none" stroke="#111" stroke-width="2.6" stroke-linecap="round"/>
+                        <text x="24" y="29" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="13" fill="#111">MTN</text>
+                      </svg>
+                    </span>
+                    <span>MTN</span>
+                  </button>
+                  <button type="button" class="net-pill" data-net="Airtel">
+                    <span class="net-logo">
+                      <svg viewBox="0 0 48 48" aria-hidden="true">
+                        <circle cx="24" cy="24" r="22" fill="#E30613"/>
+                        <text x="24" y="28" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="11" fill="#fff">airtel</text>
+                      </svg>
+                    </span>
+                    <span>Airtel</span>
+                  </button>
+                  <button type="button" class="net-pill" data-net="Glo">
+                    <span class="net-logo">
+                      <svg viewBox="0 0 48 48" aria-hidden="true">
+                        <rect width="48" height="48" rx="10" fill="#50B848"/>
+                        <text x="24" y="29" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="16" fill="#fff">glo</text>
+                      </svg>
+                    </span>
+                    <span>Glo</span>
+                  </button>
+                  <button type="button" class="net-pill" data-net="9mobile">
+                    <span class="net-logo">
+                      <svg viewBox="0 0 48 48" aria-hidden="true">
+                        <rect width="48" height="48" rx="10" fill="#006F51"/>
+                        <text x="24" y="27" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="9" fill="#fff">9mobile</text>
+                      </svg>
+                    </span>
+                    <span>9mobile</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="airtimePhone">Phone Number <span class="req">*</span></label>
+                  <input type="tel" id="airtimePhone" placeholder="e.g. 08031234567" required />
+                  <small class="error-msg" data-for="airtimePhone"></small>
+                </div>
+                <div class="form-group">
+                  <label for="airtimeAmount">Amount (₦) <span class="req">*</span></label>
+                  <input type="number" id="airtimeAmount" placeholder="e.g. 500" min="50" required />
+                  <small class="error-msg" data-for="airtimeAmount"></small>
+                </div>
+              </div>
+
+              <div class="amount-chips">
+                <button type="button" class="amt-chip" data-amt="100">₦100</button>
+                <button type="button" class="amt-chip" data-amt="200">₦200</button>
+                <button type="button" class="amt-chip" data-amt="500">₦500</button>
+                <button type="button" class="amt-chip" data-amt="1000">₦1,000</button>
+                <button type="button" class="amt-chip" data-amt="2000">₦2,000</button>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-block">Buy Airtime Now</button>
+              <div class="form-status" id="airtimeStatus" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+
+        <!-- ============ VIEW: BUY DATA ============ -->
+        <div class="dash-view" id="view-data">
+          <div class="dash-panel service-view-card">
+            <div class="view-head">
+              <div>
+                <h4>Buy Data Bundle</h4>
+                <p>Affordable high-speed data plans for all networks.</p>
+              </div>
+              <button class="btn btn-outline btn-sm" data-goto="dashboard">← Dashboard</button>
+            </div>
+
+            <form class="service-form" id="dataForm" novalidate>
+              <div class="form-group">
+                <label>Select Network <span class="req">*</span></label>
+                <div class="network-pills net-pills-logos" id="dataNetworks">
+                  <button type="button" class="net-pill active" data-net="MTN">
+                    <span class="net-logo">
+                      <svg viewBox="0 0 48 48" aria-hidden="true">
+                        <ellipse cx="24" cy="24" rx="21" ry="15" fill="#FFCB05"/>
+                        <path d="M10 28c4-9 10-12 14-12s9 3 14 12" fill="none" stroke="#111" stroke-width="2.6" stroke-linecap="round"/>
+                        <text x="24" y="29" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="13" fill="#111">MTN</text>
+                      </svg>
+                    </span>
+                    <span>MTN</span>
+                  </button>
+                  <button type="button" class="net-pill" data-net="Airtel">
+                    <span class="net-logo">
+                      <svg viewBox="0 0 48 48" aria-hidden="true">
+                        <circle cx="24" cy="24" r="22" fill="#E30613"/>
+                        <text x="24" y="28" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="11" fill="#fff">airtel</text>
+                      </svg>
+                    </span>
+                    <span>Airtel</span>
+                  </button>
+                  <button type="button" class="net-pill" data-net="Glo">
+                    <span class="net-logo">
+                      <svg viewBox="0 0 48 48" aria-hidden="true">
+                        <rect width="48" height="48" rx="10" fill="#50B848"/>
+                        <text x="24" y="29" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="16" fill="#fff">glo</text>
+                      </svg>
+                    </span>
+                    <span>Glo</span>
+                  </button>
+                  <button type="button" class="net-pill" data-net="9mobile">
+                    <span class="net-logo">
+                      <svg viewBox="0 0 48 48" aria-hidden="true">
+                        <rect width="48" height="48" rx="10" fill="#006F51"/>
+                        <text x="24" y="27" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="9" fill="#fff">9mobile</text>
+                      </svg>
+                    </span>
+                    <span>9mobile</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="dataPhone">Phone Number <span class="req">*</span></label>
+                  <input type="tel" id="dataPhone" placeholder="e.g. 08031234567" required />
+                  <small class="error-msg" data-for="dataPhone"></small>
+                </div>
+                <div class="form-group">
+                  <label for="dataPlan">Select Data Plan <span class="req">*</span></label>
+                  <select id="dataPlan" required>
+                    <option value="" disabled selected>Choose a plan</option>
+                    <option value="500MB - 30 Days|300">500MB — 30 Days — ₦300</option>
+                    <option value="1GB - 30 Days|500">1GB — 30 Days — ₦500</option>
+                    <option value="2GB - 30 Days|1000">2GB — 30 Days — ₦1,000</option>
+                    <option value="5GB - 30 Days|2200">5GB — 30 Days — ₦2,200</option>
+                    <option value="10GB - 30 Days|4000">10GB — 30 Days — ₦4,000</option>
+                  </select>
+                  <small class="error-msg" data-for="dataPlan"></small>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-block">Buy Data Now</button>
+              <div class="form-status" id="dataStatus" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+
+        <!-- ============ VIEW: ELECTRICITY ============ -->
+        <div class="dash-view" id="view-electricity">
+          <div class="dash-panel service-view-card">
+            <div class="view-head">
+              <div>
+                <h4>Electricity Bill</h4>
+                <p>Buy prepaid tokens or pay postpaid bills instantly.</p>
+              </div>
+              <button class="btn btn-outline btn-sm" data-goto="dashboard">← Dashboard</button>
+            </div>
+
+            <form class="service-form" id="electricityForm" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="discoSelect">Distribution Company <span class="req">*</span></label>
+                  <select id="discoSelect" required>
+                    <option value="" disabled selected>Select DisCo</option>
+                    <option value="IKEDC">Ikeja Electric (IKEDC)</option>
+                    <option value="EKOEDC">Eko Electricity (EKOEDC)</option>
+                    <option value="AEDC">Abuja Electric (AEDC)</option>
+                    <option value="PHEDC">Port Harcourt Electric (PHEDC)</option>
+                    <option value="KEDCO">Kano Electric (KEDCO)</option>
+                    <option value="IBEDC">Ibadan Electric (IBEDC)</option>
+                  </select>
+                  <small class="error-msg" data-for="discoSelect"></small>
+                </div>
+                <div class="form-group">
+                  <label for="meterNumber">Meter Number <span class="req">*</span></label>
+                  <input type="text" id="meterNumber" placeholder="Enter meter number" required />
+                  <small class="error-msg" data-for="meterNumber"></small>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="meterType">Meter Type <span class="req">*</span></label>
+                  <select id="meterType" required>
+                    <option value="Prepaid" selected>Prepaid</option>
+                    <option value="Postpaid">Postpaid</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="electricityAmount">Amount (₦) <span class="req">*</span></label>
+                  <input type="number" id="electricityAmount" placeholder="Minimum ₦500" min="500" required />
+                  <small class="error-msg" data-for="electricityAmount"></small>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-block">Pay Electricity</button>
+              <div class="form-status" id="electricityStatus" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+
+        <!-- ============ VIEW: CABLE TV ============ -->
+        <div class="dash-view" id="view-cable">
+          <div class="dash-panel service-view-card">
+            <div class="view-head">
+              <div>
+                <h4>Cable TV Subscription</h4>
+                <p>Renew DSTV, GOTV and Startimes instantly.</p>
+              </div>
+              <button class="btn btn-outline btn-sm" data-goto="dashboard">← Dashboard</button>
+            </div>
+
+            <form class="service-form" id="cableForm" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="cableProvider">Provider <span class="req">*</span></label>
+                  <select id="cableProvider" required>
+                    <option value="" disabled selected>Select Provider</option>
+                    <option value="DSTV">DSTV</option>
+                    <option value="GOTV">GOTV</option>
+                    <option value="Startimes">Startimes</option>
+                  </select>
+                  <small class="error-msg" data-for="cableProvider"></small>
+                </div>
+                <div class="form-group">
+                  <label for="smartcardNumber">Smartcard / IUC Number <span class="req">*</span></label>
+                  <input type="text" id="smartcardNumber" placeholder="Enter smartcard number" required />
+                  <small class="error-msg" data-for="smartcardNumber"></small>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="cablePlan">Select Package <span class="req">*</span></label>
+                <select id="cablePlan" required>
+                  <option value="" disabled selected>Choose a package</option>
+                  <option value="Compact|19000">Compact — ₦19,000</option>
+                  <option value="Compact Plus|30000">Compact Plus — ₦30,000</option>
+                  <option value="Premium|44000">Premium — ₦44,000</option>
+                  <option value="Jolli|5700">Jolli — ₦5,700</option>
+                  <option value="Max|8500">Max — ₦8,500</option>
+                  <option value="Basic|4000">Basic — ₦4,000</option>
+                </select>
+                <small class="error-msg" data-for="cablePlan"></small>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-block">Renew Subscription</button>
+              <div class="form-status" id="cableStatus" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+
+        <!-- ============ VIEW: SMS UNITS ============ -->
+        <div class="dash-view" id="view-sms">
+          <div class="dash-panel service-view-card">
+            <div class="view-head">
+              <div>
+                <h4>SMS Units</h4>
+                <p>Purchase bulk SMS units for alerts, marketing and notifications.</p>
+              </div>
+              <button class="btn btn-outline btn-sm" data-goto="dashboard">← Dashboard</button>
+            </div>
+
+            <form class="service-form" id="smsForm" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="smsUnits">Units <span class="req">*</span></label>
+                  <select id="smsUnits" required>
+                    <option value="" disabled selected>Select SMS Units</option>
+                    <option value="500|2000">500 Units — ₦2,000</option>
+                    <option value="1000|3800">1,000 Units — ₦3,800</option>
+                    <option value="5000|18000">5,000 Units — ₦18,000</option>
+                  </select>
+                  <small class="error-msg" data-for="smsUnits"></small>
+                </div>
+                <div class="form-group">
+                  <label for="smsSender">Sender ID <span class="req">*</span></label>
+                  <input type="text" id="smsSender" placeholder="e.g. NEXAONE" maxlength="11" required />
+                  <small class="error-msg" data-for="smsSender"></small>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-block">Purchase SMS Units</button>
+              <div class="form-status" id="smsStatus" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+
+        <!-- ============ VIEW: RESULT CHECKER ============ -->
+        <div class="dash-view" id="view-result">
+          <div class="dash-panel service-view-card">
+            <div class="view-head">
+              <div>
+                <h4>Result Checker (Education PIN)</h4>
+                <p>Buy WAEC, NECO and JAMB result checker PINs instantly.</p>
+              </div>
+              <button class="btn btn-outline btn-sm" data-goto="dashboard">← Dashboard</button>
+            </div>
+
+            <form class="service-form" id="resultForm" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="examBody">Exam Body <span class="req">*</span></label>
+                  <select id="examBody" required>
+                    <option value="" disabled selected>Select Exam Body</option>
+                    <option value="WAEC|3500">WAEC Result Checker — ₦3,500</option>
+                    <option value="NECO|1200">NECO Result Checker — ₦1,200</option>
+                    <option value="JAMB|2500">JAMB PIN — ₦2,500</option>
+                  </select>
+                  <small class="error-msg" data-for="examBody"></small>
+                </div>
+                <div class="form-group">
+                  <label for="resultQuantity">Quantity <span class="req">*</span></label>
+                  <input type="number" id="resultQuantity" value="1" min="1" max="10" required />
+                  <small class="error-msg" data-for="resultQuantity"></small>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-block">Buy PIN Now</button>
+              <div class="form-status" id="resultStatus" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+
+        <!-- ============ VIEW: FUND WALLET ============ -->
+        <div class="dash-view" id="view-fund">
+          <div class="dash-panel service-view-card">
+            <div class="view-head">
+              <div>
+                <h4>Fund Wallet</h4>
+                <p>Top up your NexaOne wallet instantly via bank transfer or card simulation.</p>
+              </div>
+              <button class="btn btn-outline btn-sm" data-goto="dashboard">← Dashboard</button>
+            </div>
+
+            <div class="bank-box">
+              <div class="bank-row">
+                <span>Bank Name</span>
+                <strong>Moniepoint MFB / NexaOne</strong>
+              </div>
+              <div class="bank-row">
+                <span>Account Number</span>
+                <strong>9028648148</strong>
+              </div>
+              <div class="bank-row">
+                <span>Account Name</span>
+                <strong>NexaOne Digital Services</strong>
+              </div>
+            </div>
+
+            <form class="service-form" id="fundForm" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="fundAmount">Amount to Add (₦) <span class="req">*</span></label>
+                  <input type="number" id="fundAmount" placeholder="e.g. 5000" min="500" required />
+                  <small class="error-msg" data-for="fundAmount"></small>
+                </div>
+                <div class="form-group">
+                  <label for="fundMethod">Payment Method <span class="req">*</span></label>
+                  <select id="fundMethod" required>
+                    <option value="Bank Transfer" selected>Bank Transfer</option>
+                    <option value="Debit Card">Debit Card</option>
+                    <option value="USSD">USSD</option>
+                  </select>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-block">Confirm Wallet Funding</button>
+              <div class="form-status" id="fundStatus" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+
+        <!-- ============ VIEW: TRANSACTIONS ============ -->
+        <div class="dash-view" id="view-transactions">
+          <div class="dash-panel service-view-card">
+            <div class="view-head">
+              <div>
+                <h4>All Transactions</h4>
+                <p>Complete record of wallet funding and service purchases on your account.</p>
+              </div>
+              <button class="btn btn-outline btn-sm" data-goto="dashboard">← Dashboard</button>
+            </div>
+            <div id="allTransactionsList" class="orders-list">
+              <p class="empty-msg">No transactions yet.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============ VIEW: PROFILE ============ -->
+        <div class="dash-view" id="view-profile">
+          <div class="dash-panel service-view-card">
+            <div class="view-head">
+              <div>
+                <h4>Profile Information</h4>
+                <p>View and update your personal details.</p>
+              </div>
+              <button class="btn btn-outline btn-sm" data-goto="dashboard">← Dashboard</button>
+            </div>
+
+            <div class="profile-card-top">
+              <div class="dash-avatar" id="profileAvatar">N</div>
+              <div>
+                <strong id="profileFullName">User Name</strong>
+                <div class="order-id" id="profileId">NEXA-000000</div>
+              </div>
+            </div>
+
+            <form class="service-form" id="profileForm" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="profileFirstName">First Name <span class="req">*</span></label>
+                  <input type="text" id="profileFirstName" required />
+                </div>
+                <div class="form-group">
+                  <label for="profileLastName">Last Name <span class="req">*</span></label>
+                  <input type="text" id="profileLastName" required />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="profilePhone">Phone Number (Optional)</label>
+                  <input type="tel" id="profilePhone" />
+                </div>
+                <div class="form-group">
+                  <label for="profileEmail">Email Address <span class="req">*</span></label>
+                  <input type="email" id="profileEmail" required />
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">Save Profile Changes</button>
+              <div class="form-status" id="profileStatus" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+
+        <!-- ============ VIEW: REFERRALS ============ -->
+        <div class="dash-view" id="view-referrals">
+          <div class="dash-panel service-view-card">
+            <div class="view-head">
+              <div>
+                <h4>Referrals</h4>
+                <p>Share your referral code and earn rewards when friends sign up.</p>
+              </div>
+              <button class="btn btn-outline btn-sm" data-goto="dashboard">← Dashboard</button>
+            </div>
+
+            <div class="referral-box">
+              <div>
+                <span class="stat-label">Your Referral Code</span>
+                <strong class="referral-code" id="referralCode">NEXA-000000</strong>
+              </div>
+              <button class="btn btn-primary btn-sm" id="copyReferralBtn">Copy Code</button>
+            </div>
+
+            <div class="referral-stats">
+              <div class="stat-card">
+                <span class="stat-label">Total Referrals</span>
+                <strong class="stat-value" id="statReferrals">0</strong>
+              </div>
+              <div class="stat-card">
+                <span class="stat-label">Referral Bonus</span>
+                <strong class="stat-value" id="statReferralBonus">₦ 0.00</strong>
+              </div>
+            </div>
+            <div class="form-status success show">Share your code with friends — they can enter it when creating an account.</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ================= AUTH WRAP (shown when logged out) ================= -->
+      <div class="auth-wrap" id="authWrap">
+        <div class="auth-tabs">
+          <button class="auth-tab active" data-tab="login">Sign In</button>
+          <button class="auth-tab" data-tab="signup">Create Account</button>
+        </div>
+
+        <!-- LOGIN FORM -->
+        <form class="auth-form active" id="loginForm" data-form="login" novalidate>
+          <h3>Welcome Back</h3>
+          <p class="auth-sub">Sign in to access your dashboard, wallet and orders.</p>
+
+          <div class="form-group">
+            <label for="loginEmail">Email Address <span class="req">*</span></label>
+            <input type="email" id="loginEmail" name="loginEmail" placeholder="you@example.com" required />
+            <small class="error-msg" data-for="loginEmail"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="loginPassword">Password <span class="req">*</span></label>
+            <div class="password-wrap">
+              <input type="password" id="loginPassword" name="loginPassword" placeholder="Your password" required />
+              <button type="button" class="toggle-pw" data-target="loginPassword" aria-label="Show password">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17a5 5 0 110-10 5 5 0 010 10zm0-8a3 3 0 100 6 3 3 0 000-6z"/></svg>
+              </button>
+            </div>
+            <small class="error-msg" data-for="loginPassword"></small>
+          </div>
+
+          <div class="auth-options">
+            <label class="checkbox">
+              <input type="checkbox" id="rememberMe" />
+              <span>Remember me</span>
+            </label>
+            <button type="button" class="link-btn" id="forgotLink">Forgot password?</button>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+
+          <p class="auth-switch">
+            Don't have an account?
+            <button type="button" class="link-btn" data-switch="signup">Create one now</button>
+          </p>
+
+          <div class="form-status" id="loginStatus" role="status" aria-live="polite"></div>
+        </form>
+
+        <!-- SIGNUP FORM (Phone optional + Email Verification Code) -->
+        <form class="auth-form" id="signupForm" data-form="signup" novalidate>
+          <h3>Create Your Account</h3>
+          <p class="auth-sub">Join thousands of users on NexaOne — it's free.</p>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="signupFirstName">First Name <span class="req">*</span></label>
+              <input type="text" id="signupFirstName" name="signupFirstName" placeholder="Olarewaju" required />
+              <small class="error-msg" data-for="signupFirstName"></small>
+            </div>
+            <div class="form-group">
+              <label for="signupLastName">Last Name <span class="req">*</span></label>
+              <input type="text" id="signupLastName" name="signupLastName" placeholder="Fadipe" required />
+              <small class="error-msg" data-for="signupLastName"></small>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="signupEmail">Email Address <span class="req">*</span></label>
+              <input type="email" id="signupEmail" name="signupEmail" placeholder="you@example.com" required />
+              <small class="error-msg" data-for="signupEmail"></small>
+            </div>
+            <div class="form-group">
+              <label for="signupPhone">Phone Number (Optional)</label>
+              <input type="tel" id="signupPhone" name="signupPhone" placeholder="e.g. 08031234567" />
+              <small class="error-msg" data-for="signupPhone"></small>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="signupPassword">Password <span class="req">*</span></label>
+            <div class="password-wrap">
+              <input type="password" id="signupPassword" name="signupPassword" placeholder="Minimum 6 characters" required />
+              <button type="button" class="toggle-pw" data-target="signupPassword" aria-label="Show password">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17a5 5 0 110-10 5 5 0 010 10zm0-8a3 3 0 100 6 3 3 0 000-6z"/></svg>
+              </button>
+            </div>
+            <div class="pw-strength" id="pwStrength">
+              <span></span><span></span><span></span><span></span>
+            </div>
+            <small class="pw-hint" id="pwHint">Use at least 6 characters</small>
+            <small class="error-msg" data-for="signupPassword"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="signupConfirm">Confirm Password <span class="req">*</span></label>
+            <div class="password-wrap">
+              <input type="password" id="signupConfirm" name="signupConfirm" placeholder="Re-enter your password" required />
+              <button type="button" class="toggle-pw" data-target="signupConfirm" aria-label="Show password">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17a5 5 0 110-10 5 5 0 010 10zm0-8a3 3 0 100 6 3 3 0 000-6z"/></svg>
+              </button>
+            </div>
+            <small class="error-msg" data-for="signupConfirm"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="signupReferral">Referral Code (Optional)</label>
+            <input type="text" id="signupReferral" name="signupReferral" placeholder="e.g. NEXA123" />
+          </div>
+
+          <label class="checkbox terms">
+            <input type="checkbox" id="termsCheck" required />
+            <span>I agree to the <a href="#" class="terms-link">Terms of Service</a> and <a href="#" class="terms-link">Privacy Policy</a>.</span>
+          </label>
+          <small class="error-msg" data-for="termsCheck"></small>
+
+          <button type="submit" class="btn btn-primary btn-block">Send Verification Code &amp; Create Account</button>
+
+          <p class="auth-switch">
+            Already have an account?
+            <button type="button" class="link-btn" data-switch="login">Sign in here</button>
+          </p>
+
+          <div class="form-status" id="signupStatus" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= EMAIL VERIFICATION MODAL ================= -->
+  <div class="modal-overlay" id="verifyOverlay">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="verifyTitle">
+      <button class="modal-close" id="verifyClose" aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.3 5.71L12 12l6.3 6.29-1.41 1.42L10.59 13.4 4.3 19.71 2.89 18.3 9.18 12 2.89 5.71 4.3 4.3l6.29 6.29 6.3-6.29z"/></svg>
+      </button>
+      <div class="modal-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+      </div>
+      <h3 id="verifyTitle">Verify Your Email</h3>
+      <p id="verifySubtext">We sent a 6-digit verification code to your email address. Enter it below to activate your account.</p>
+
+      <div class="verify-demo-box" id="verifyDemoBox">
+        <span>Demo Email Code:</span>
+        <strong id="demoCodeDisplay">------</strong>
+      </div>
+
+      <form id="verifyForm" novalidate>
+        <div class="form-group">
+          <label for="verifyCode">6-Digit Verification Code <span class="req">*</span></label>
+          <input type="text" id="verifyCode" placeholder="Enter 6-digit code" maxlength="6" inputmode="numeric" required />
+          <small class="error-msg" data-for="verifyCode"></small>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Verify &amp; Activate Account</button>
+        <div class="form-status" id="verifyStatus" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= FORGOT PASSWORD MODAL ================= -->
+  <div class="modal-overlay" id="forgotOverlay">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="forgotTitle">
+      <button class="modal-close" id="forgotClose" aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.3 5.71L12 12l6.3 6.29-1.41 1.42L10.59 13.4 4.3 19.71 2.89 18.3 9.18 12 2.89 5.71 4.3 4.3l6.29 6.29 6.3-6.29z"/></svg>
+      </button>
+      <div class="modal-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V10a2 2 0 00-2-2zM9 6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9V6zm9 14H6V10h12v10zm-6-3a2 2 0 100-4 2 2 0 000 4z"/></svg>
+      </div>
+      <h3 id="forgotTitle">Reset Your Password</h3>
+      <p>Enter the email associated with your account and we'll send you a reset link.</p>
+      <form id="forgotForm" novalidate>
+        <div class="form-group">
+          <label for="forgotEmail">Email Address <span class="req">*</span></label>
+          <input type="email" id="forgotEmail" placeholder="you@example.com" required />
+          <small class="error-msg" data-for="forgotEmail"></small>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Send Reset Link</button>
+        <div class="form-status" id="forgotStatus" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> NexaOne. All rights reserved.</span>
+        <div class="socials">
+          <a href="https://wa.me/2349028648148" target="_blank" rel="noopener" aria-label="WhatsApp">
+            <svg viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.27-.47-2.42-1.5-.9-.8-1.5-1.8-1.68-2.1-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2-1.42.25-.7.25-1.3.18-1.42-.07-.13-.27-.2-.57-.35zM12 2a10 10 0 00-8.6 15.05L2 22l5.08-1.33A10 10 0 1012 2z"/></svg>
+          </a>
+          <a href="mailto:fadipeolarewaju0@gmail.com" aria-label="Email">
+            <svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          </a>
+          <a href="tel:09165404871" aria-label="Phone">
+            <svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24 11.36 11.36 0 003.58.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.36 11.36 0 00.57 3.58 1 1 0 01-.25 1.01l-2.2 2.2z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="account.js"></script>
+</body>
+</html>
